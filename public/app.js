@@ -130,7 +130,11 @@
         b.disabled = true;
         if (b !== knapp) b.classList.add('slocknad');
       });
-      el.lucka.textContent = ord.charAt(0).toUpperCase() + ord.slice(1);
+      // However, Moreover, Meanwhile, Afterwards, Therefore: a comma after them when they start the clause
+      const komma = r.slot === 'start' && ['however', 'moreover', 'meanwhile', 'afterwards', 'therefore'].includes(ord) ? ',' : '';
+      // a capital letter only when the word starts a new sentence (the first clause ends with a full stop)
+      const stor = /[.!?]$/.test(r.a.trim());
+      el.lucka.textContent = (stor ? ord.charAt(0).toUpperCase() + ord.slice(1) : ord) + komma;
       el.lucka.classList.add('fylld');
       el.fraga.classList.add('svarad');
       el.aterkoppling.textContent = r.forkl;
